@@ -7,7 +7,7 @@ import {
   GetMe,
 } from "../controllers/auth.controller.js";
 
-import { isAuthenticated } from "../middleware/auth.middleware.js";
+import { isAuthenticated } from "../middleware/Auth.middleware.js";
 
 const router = express.Router();
 
