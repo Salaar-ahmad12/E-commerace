@@ -1,6 +1,6 @@
-import { orderModel } from "../models/order.model.js";
-import { cartModel } from "../models/cart.model.js";
-import { productModel } from "../models/product.model.js";
+import { orderModel } from "../models/Order.model.js";
+import { cartModel } from "../models/Cart.model.js";
+import { productModel } from "../models/Product.model.js";
 
 
 // CREATE ORDER
