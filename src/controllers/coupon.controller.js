@@ -1,4 +1,4 @@
-import { couponModel } from "../models/coupon.model.js";
+import { couponModel } from "../models/Coupon.model.js";
 
 // GET COUPONS - ADMIN
 export const GetCoupons = async (req, res) => {
