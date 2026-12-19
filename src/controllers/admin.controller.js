@@ -1,6 +1,6 @@
 import { userModel } from "../models/user.model.js";
-import { productModel } from "../models/product.model.js";
-import { orderModel } from "../models/order.model.js";
+import { productModel } from "../models/Product.model.js";
+import { orderModel } from "../models/Order.model.js";
 
 // DASHBOARD
 export const GetDashboard = async (req, res) => {
