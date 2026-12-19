@@ -1,5 +1,5 @@
-import { cartModel } from "../models/cart.model.js";
-import { productModel } from "../models/product.model.js";
+import { cartModel } from "../models/Cart.model.js";
+import { productModel } from "../models/Product.model.js";
 
 // GET CART
 export const GetCart = async (req, res) => {
