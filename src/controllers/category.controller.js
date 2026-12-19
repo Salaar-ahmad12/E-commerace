@@ -1,4 +1,4 @@
-import { categoryModel } from "../models/category.model.js";
+import { categoryModel } from "../models/Category.model.js";
 import slugify from "slugify";
 export const GetCategories = async (req, res) => {
   try {
