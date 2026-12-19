@@ -1,5 +1,5 @@
-import { paymentModel } from "../models/payment.model.js";
-import { orderModel } from "../models/order.model.js";
+import { paymentModel } from "../models/Payment.model.js";
+import { orderModel } from "../models/Order.model.js";
 
 // GET MY PAYMENTS
 export const GetMyPayments = async (req, res) => {
