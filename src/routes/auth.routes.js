@@ -5,7 +5,7 @@ import {
   Login,
   Logout,
   GetMe,
-} from "../controllers/auth.controller.js";
+} from "../controllers/Auth.controller.js";
 
 import { isAuthenticated } from "../middleware/Auth.middleware.js";
 
