@@ -1,5 +1,5 @@
-import { reviewModel } from "../models/review.model.js";
-import { orderModel } from "../models/order.model.js";
+import { reviewModel } from "../models/Review.model.js";
+import { orderModel } from "../models/Order.model.js";
 
 // CREATE REVIEW
 export const CreateReview = async (req, res) => {
