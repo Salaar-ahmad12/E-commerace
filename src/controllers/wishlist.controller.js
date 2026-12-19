@@ -1,5 +1,5 @@
-import { wishlistModel } from "../models/wishlist.model.js";
-import { productModel } from "../models/product.model.js";
+import { wishlistModel } from "../models/Wishlist.model.js";
+import { productModel } from "../models/Product.model.js";
 
 // GET WISHLIST
 export const GetWishlist = async (req, res) => {
