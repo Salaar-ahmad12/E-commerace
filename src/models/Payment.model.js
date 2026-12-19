@@ -19,8 +19,8 @@ const paymentSchema = new mongoose.Schema(
     },
     paymentMethod: {
       type: String,
-      enum: ["COD", "Online"],
-      default: "COD",
+      enum: ["cod", "online"],
+      default: "cod",
     },
     transactionId: {
       type: String,

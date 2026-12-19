@@ -1,5 +1,7 @@
 import { productModel } from "../models/product.model.js";
 
+import slugify from "slugify";
+
 // GET ALL PRODUCTS
 export const GetProducts = async (req, res) => {
   try {
@@ -15,8 +17,7 @@ export const GetProducts = async (req, res) => {
       filter.category = category;
     }
 
-    let query = productModel.find(filter)
-      .populate("category");
+    let query = productModel.find(filter).populate("category");
 
     if (sort === "low") {
       query = query.sort({ price: 1 });
@@ -33,7 +34,6 @@ export const GetProducts = async (req, res) => {
       count: products.length,
       products,
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,
@@ -42,11 +42,11 @@ export const GetProducts = async (req, res) => {
   }
 };
 
-
 // GET SINGLE PRODUCT
 export const GetSingleProduct = async (req, res) => {
   try {
-    const product = await productModel.findById(req.params.id)
+    const product = await productModel
+      .findById(req.params.id)
       .populate("category");
 
     if (!product) {
@@ -60,7 +60,6 @@ export const GetSingleProduct = async (req, res) => {
       success: true,
       product,
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,
@@ -69,25 +68,46 @@ export const GetSingleProduct = async (req, res) => {
   }
 };
 
-
 // CREATE PRODUCT
+
 export const CreateProduct = async (req, res) => {
   try {
     const {
       name,
-      slug,
       description,
       price,
       oldPrice,
       images,
       category,
       stock,
+      brand,
       specifications,
       featured,
     } = req.body;
 
+    if (!name || !name.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Product name is required",
+      });
+    }
+
+    const slug = slugify(name, {
+      lower: true,
+      strict: true,
+    });
+
+    const existingProduct = await productModel.findOne({ slug });
+
+    if (existingProduct) {
+      return res.status(409).json({
+        success: false,
+        message: "Product already exists",
+      });
+    }
+
     const product = await productModel.create({
-      name,
+      name: name.trim(),
       slug,
       description,
       price,
@@ -95,6 +115,7 @@ export const CreateProduct = async (req, res) => {
       images,
       category,
       stock,
+      brand,
       specifications,
       featured,
     });
@@ -104,7 +125,6 @@ export const CreateProduct = async (req, res) => {
       message: "Product created successfully",
       product,
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,
@@ -113,7 +133,6 @@ export const CreateProduct = async (req, res) => {
   }
 };
 
-
 // UPDATE PRODUCT
 export const UpdateProduct = async (req, res) => {
   try {
@@ -121,9 +140,9 @@ export const UpdateProduct = async (req, res) => {
       req.params.id,
       req.body,
       {
-        new: true,
+        returnDocument: "after",
         runValidators: true,
-      }
+      },
     );
 
     if (!product) {
@@ -138,7 +157,6 @@ export const UpdateProduct = async (req, res) => {
       message: "Product updated successfully",
       product,
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,
@@ -147,13 +165,10 @@ export const UpdateProduct = async (req, res) => {
   }
 };
 
-
 // DELETE PRODUCT
 export const DeleteProduct = async (req, res) => {
   try {
-    const product = await productModel.findByIdAndDelete(
-      req.params.id
-    );
+    const product = await productModel.findByIdAndDelete(req.params.id);
 
     if (!product) {
       return res.status(404).json({
@@ -166,7 +181,6 @@ export const DeleteProduct = async (req, res) => {
       success: true,
       message: "Product deleted successfully",
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,

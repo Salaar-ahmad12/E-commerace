@@ -20,7 +20,7 @@ export const CreateOrder = async (req, res) => {
       });
     }
 
-    if (!["COD", "Online"].includes(paymentMethod)) {
+    if (!["cod", "online"].includes(paymentMethod)) {
       return res.status(400).json({
         success: false,
         message: "Invalid payment method",
@@ -81,6 +81,7 @@ export const CreateOrder = async (req, res) => {
     });
 
   } catch (error) {
+    console.log(error)
     return res.status(500).json({
       success: false,
       message: error.message,

@@ -1,5 +1,5 @@
 import { categoryModel } from "../models/category.model.js";
-
+import slugify from "slugify";
 export const GetCategories = async (req, res) => {
   try {
     const categories = await categoryModel.find();
@@ -19,30 +19,52 @@ export const GetCategories = async (req, res) => {
 
 
 export const CreateCategory = async (req, res) => {
-  try {
-    const { name, slug, description, image } = req.body;
+    try {
+        const { name, description, image } = req.body;
 
-    const category = await categoryModel.create({
-      name,
-      slug,
-      description,
-      image,
-    });
+        if (!name || !name.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Category name is required"
+            });
+        }
 
-    return res.status(201).json({
-      success: true,
-      message: "Category created successfully",
-      category,
-    });
+        const slug = slugify(name, {
+            lower: true,
+            strict: true
+        });
 
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+        const existingCategory = await categoryModel.findOne({
+            slug
+        });
+
+        if (existingCategory) {
+            return res.status(400).json({
+                success: false,
+                message: "Category already exists"
+            });
+        }
+
+        const category = await categoryModel.create({
+            name: name.trim(),
+            slug,
+            description,
+            image
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Category created successfully",
+            category
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
 };
-
 
 export const UpdateCategory = async (req, res) => {
   try {
